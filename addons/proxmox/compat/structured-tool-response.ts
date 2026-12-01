@@ -62,9 +62,9 @@ export function presentStructuredToolValue(
 
   const text = [
     summary,
-    `${label} stored as tool-output:${saved.id} (${saved.lineCount} lines, ${formatBytes(saved.sizeBytes)}).`,
+    `${label} payload saved to a file (${saved.lineCount} lines, ${formatBytes(saved.sizeBytes)}).`,
     preview ? `Preview:\n${preview}` : null,
-    `Use search_tool_output with handle "${saved.id}" to search snippets, or read ${saved.path} for the full payload.`,
+    `Full payload saved at "${saved.path}". If the read tool is available and permitted, use it with this exact path.`,
   ]
     .filter(Boolean)
     .join("\n\n");
