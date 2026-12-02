@@ -117,6 +117,10 @@ See:
 
 Use **Workbench → Sessions**, which is built into Piclaw. Session Dashboard is no longer offered in the add-on catalogue. Its [source](addons/session-dashboard/) and published archives are retained unchanged for existing installations.
 
+## Deprecated: Goal
+
+Goal is built into Piclaw Core v4. Use the native Goal tools, `/goal` command and **Settings → Goal**. Goal 0.1.52 is no longer offered by the catalogue. Its source and published archive remain unchanged for existing installations; existing `goal` / `thread-goal` state continues to be read by Core.
+
 ## Publishing workflow
 
 ![Event sequence](assets/event-sequence.svg)

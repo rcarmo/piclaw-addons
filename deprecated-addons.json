@@ -16,5 +16,11 @@
     "version": "0.2.22",
     "sourceSha256": "6b808e9b2694cee0330382e4b73e7ac22d6bb5acd978b1689b96aed0cb46b9be",
     "archiveSha256": "23c76339162a2f1a06e64f8cdb69e270e13ce7e20646aeaf863348377ce462bb"
+  },
+  "goal": {
+    "reason": "Goal is built into Piclaw Core v4: use the native Goal tools, Goal Settings, and /goal command. This package is retained unchanged for older installations and is no longer offered in the catalogue.",
+    "version": "0.1.52",
+    "sourceSha256": "e628e70296286d0c79eb9df46f78f1b3b1a1a88361619df3851eafd307c06635",
+    "archiveSha256": "75011163e3a7e25570c447e67fdd001bc0ab9fc3d5280d5ac257576cfaa298f1"
   }
 }
