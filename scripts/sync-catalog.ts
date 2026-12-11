@@ -59,6 +59,9 @@ interface CatalogEntry {
   homepage?: string;
   tags: string[];
   skills: string[];
+  /** Core versions this add-on supports: piclaw.compatibleVersions from its package.json.
+   * Piclaw Core uses it to decide compatibility; Core does not pin add-on versions. */
+  compatibleVersions?: string;
   install: {
     kind: 'tarball';
     spec: string;     // https://rcarmo.github.io/piclaw-addons/packages/<name>-<version>.tgz
@@ -218,6 +221,12 @@ async function buildMetadata() {
       ? prev.updatedAt
       : await gitLastCommitDate(`addons/${slug}`);
 
+    const declaredRange = pkg.piclaw?.compatibleVersions;
+    if (declaredRange !== undefined && (typeof declaredRange !== 'string' || !declaredRange.trim())) {
+      throw new Error(`addons/${slug}/package.json: piclaw.compatibleVersions must be a non-empty semver range`);
+    }
+    const compatibleVersions = declaredRange?.trim();
+
     catalogEntries.push({
       slug,
       name: pkg.name,
@@ -228,6 +237,7 @@ async function buildMetadata() {
       ...(typeof pkg.homepage === 'string' && pkg.homepage.trim() ? { homepage: pkg.homepage.trim() } : {}),
       tags: dedupeSorted(pkg.piclaw?.tags || []),
       skills: dedupeSorted(addonSkillNames),
+      ...(compatibleVersions ? { compatibleVersions } : {}),
       install: {
         kind: 'tarball',
         spec: `https://rcarmo.github.io/piclaw-addons/packages/${pkg.name.replace('@rcarmo/', '')}-${pkg.version}.tgz`,

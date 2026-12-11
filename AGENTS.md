@@ -124,7 +124,7 @@ export default function myAddon(pi: ExtensionAPI) {
 | `version` | ✓ | Bump on every functional change |
 | `description` | ✓ | Shown in the catalog and web UI |
 | `piclaw.type` | ✓ | `"extension"` or `"skill"` |
-| `piclaw.compatibleVersions` | ✓ | Actual minimum supported Piclaw range; current add-ons span `>=1.8.0` to `>=2.5.5` |
+| `piclaw.compatibleVersions` | ✓ | Actual supported Piclaw Core range (semver). `sync:catalog` republishes it in `catalog.json`; Piclaw Core decides compatibility from it and does not pin add-on versions. Raise it when the add-on starts relying on a newer Core |
 | `piclaw.tags` | ✓ | Categorisation for search and display |
 | `pi.extensions` | ✓ | Entry points — usually `["index.ts"]` |
 | `peerDependencies` | ✓ | Must declare imported Pi core packages (`@earendil-works/pi-coding-agent`, `@earendil-works/pi-ai`, `@earendil-works/pi-tui`) plus `@sinclair/typebox` when imported |
