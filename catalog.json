@@ -16,6 +16,7 @@
         "refactoring"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-ast-grep-0.1.8.tgz"
@@ -38,6 +39,7 @@
       "skills": [
         "autoresearch-create"
       ],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-autoresearch-0.1.6.tgz"
@@ -60,6 +62,7 @@
         "rotation"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.15.3",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-cheapskate-0.5.4.tgz"
@@ -80,6 +83,7 @@
         "workspace"
       ],
       "skills": [],
+      "compatibleVersions": ">=3.2.3",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-code-review-0.1.13.tgz"
@@ -100,6 +104,7 @@
         "validation"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-code-validator-0.1.4.tgz"
@@ -122,6 +127,7 @@
         "tools"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.15.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-codex-conversion-0.2.5.tgz"
@@ -142,6 +148,7 @@
         "environment"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-dev-tools-0.1.5.tgz"
@@ -163,6 +170,7 @@
         "svg"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-diagram-tools-0.1.1.tgz"
@@ -183,6 +191,7 @@
         "editor"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-drawio-editor-31.4.7.tgz"
@@ -207,6 +216,7 @@
       "skills": [
         "editable-table"
       ],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-editable-table-0.1.5.tgz"
@@ -227,6 +237,7 @@
         "viewer"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-eml-viewer-0.2.2.tgz"
@@ -247,6 +258,7 @@
         "timeline"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.3.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-export-timeline-pdf-0.1.2.tgz"
@@ -269,6 +281,7 @@
         "wasm"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.5.5",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-ghostty-terminal-0.1.0.tgz"
@@ -289,6 +302,7 @@
         "query"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-git-query-tools-0.1.6.tgz"
@@ -310,6 +324,7 @@
         "tools"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-image-processing-0.1.5.tgz"
@@ -331,6 +346,7 @@
         "productivity"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-imap-0.1.15.tgz"
@@ -352,6 +368,7 @@
         "widget"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-kanban-board-widget-0.1.1.tgz"
@@ -374,6 +391,7 @@
         "workspace"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-kanban-editor-0.1.3.tgz"
@@ -397,6 +415,7 @@
         "self-improvement"
       ],
       "skills": [],
+      "compatibleVersions": ">=3.3.4",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-late-night-regrets-0.3.4.tgz"
@@ -425,6 +444,7 @@
         "linkr-reboot-bios",
         "linkr-recovery"
       ],
+      "compatibleVersions": ">=3.1.2",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-linkr-0.1.3.tgz"
@@ -447,6 +467,7 @@
         "xterm"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-lite-term-0.1.2.tgz"
@@ -485,6 +506,7 @@
         "m365-teams-send",
         "m365-todo"
       ],
+      "compatibleVersions": ">=2.13.3",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-m365-0.1.4.tgz"
@@ -506,6 +528,7 @@
         "yaml"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-mindmap-0.1.5.tgz"
@@ -534,6 +557,7 @@
       "skills": [
         "usage-telemetry-chart"
       ],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-observability-0.1.26.tgz"
@@ -557,6 +581,7 @@
         "xlsx"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-office-tools-0.1.7.tgz"
@@ -580,6 +605,7 @@
         "xlsx"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-office-viewer-0.1.4.tgz"
@@ -601,6 +627,7 @@
         "portainer"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-portainer-0.1.14.tgz"
@@ -622,6 +649,7 @@
         "virtualization"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-proxmox-0.1.15.tgz"
@@ -645,6 +673,7 @@
       "skills": [
         "remote-peer"
       ],
+      "compatibleVersions": ">=3.0.1",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-remote-peer-0.3.10.tgz"
@@ -670,6 +699,7 @@
         "settings"
       ],
       "skills": [],
+      "compatibleVersions": ">=3.2.3",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-restic-0.1.6.tgz"
@@ -695,6 +725,7 @@
         "template"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-sample-addon-0.1.13.tgz"
@@ -716,6 +747,7 @@
         "widget"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.15.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-session-tree-0.2.0.tgz"
@@ -739,6 +771,7 @@
       "skills": [
         "settings-dialog-screenshot"
       ],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-settings-dialog-screenshot-0.1.0.tgz"
@@ -760,6 +793,7 @@
         "thinking"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-skill-model-effort-0.1.4.tgz"
@@ -781,6 +815,7 @@
         "vanilla-pi"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.3.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-smart-compaction-0.1.4.tgz"
@@ -804,6 +839,7 @@
       "skills": [
         "stealth-browse"
       ],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-stealth-browser-0.1.3.tgz"
@@ -824,6 +860,7 @@
         "telegram"
       ],
       "skills": [],
+      "compatibleVersions": ">=3.3.2",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-telegram-0.3.2.tgz"
@@ -846,6 +883,7 @@
         "workspace"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.1.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-vent-0.1.6.tgz"
@@ -868,6 +906,7 @@
         "voice"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-voice-pipeline-0.2.3.tgz"
@@ -890,6 +929,7 @@
         "viewer"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-web-viewer-0.1.2.tgz"
@@ -910,6 +950,7 @@
         "whatsapp"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-whatsapp-0.1.5.tgz"
@@ -931,6 +972,7 @@
         "windows"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-win-ui-0.1.2.tgz"
@@ -953,6 +995,7 @@
         "writing"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-writer-fonts-0.2.0.tgz"
@@ -974,6 +1017,7 @@
         "workflow"
       ],
       "skills": [],
+      "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-yolo-vibe-0.1.8.tgz"
@@ -995,6 +1039,7 @@
         "networking"
       ],
       "skills": [],
+      "compatibleVersions": ">=1.8.0",
       "install": {
         "kind": "tarball",
         "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-yolochat-0.1.0.tgz"
