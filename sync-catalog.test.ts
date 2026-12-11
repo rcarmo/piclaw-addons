@@ -60,6 +60,30 @@ test('synced metadata checks without writes; generation is deterministic and pre
   } finally { rmSync(f.dir, { recursive: true, force: true }); }
 });
 
+test('catalogue republishes each add-on\'s declared Core compatibility range', () => {
+  const f = fixture();
+  try {
+    const manifestPath = join(f.dir, 'addons/example/package.json');
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    expect(f.run('--write').exitCode).toBe(0);
+    expect(JSON.parse(f.metadata()[0]).addons[0]).not.toHaveProperty('compatibleVersions');
+    writeFileSync(manifestPath, JSON.stringify({ ...manifest, piclaw: { compatibleVersions: ' >=2.0.0 ' } }));
+    expect(f.run('--check').exitCode).not.toBe(0);
+    expect(f.run('--write').exitCode).toBe(0);
+    expect(JSON.parse(f.metadata()[0]).addons[0].compatibleVersions).toBe('>=2.0.0');
+    expect(f.run('--check').exitCode).toBe(0);
+    writeFileSync(manifestPath, JSON.stringify({ ...manifest, piclaw: { compatibleVersions: '' } }));
+    const invalid = f.run('--write');
+    expect(invalid.exitCode).not.toBe(0);
+    expect(invalid.stderr.toString()).toContain('piclaw.compatibleVersions must be a non-empty semver range');
+  } finally { rmSync(f.dir, { recursive: true, force: true }); }
+});
+
+test('every published add-on declares the Core range it supports', () => {
+  const catalog = JSON.parse(readFileSync(join(root, 'catalog.json'), 'utf8')) as { addons: { slug: string; compatibleVersions?: string }[] };
+  expect(catalog.addons.filter(addon => typeof addon.compatibleVersions !== 'string' || !addon.compatibleVersions).map(addon => addon.slug)).toEqual([]);
+});
+
 test('deprecated packages keep their published bytes but leave the install catalogue and aggregate loader', () => {
   const f = fixture();
   try {
