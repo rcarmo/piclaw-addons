@@ -16,8 +16,8 @@ Parsing runs in the browser. The viewer:
 
 - decodes encoded message headers
 - shows sender, recipients, subject, and date metadata
-- prefers a sanitised HTML body when present
-- falls back to plain text
+- shows HTML on a light canvas in a sandboxed frame, so sender-supplied dark text remains readable and email styles do not affect the header
+- shows plain text on the viewer's dark canvas
 - resolves CID image references from MIME message parts
 
 The route uses `no-store` responses. The package registers no agent tool or settings pane.

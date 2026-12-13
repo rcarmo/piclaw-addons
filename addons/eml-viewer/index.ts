@@ -35,9 +35,8 @@ function buildViewerHtml(): string {
       .eml-headers b { color: #c9d1d9; font-weight: 600; }
       hr { border: none; border-top: 1px solid rgba(139,148,158,0.2); margin: 12px 0; }
       .body { white-space: pre-wrap; word-break: break-word; }
-      .html-body { line-height: 1.5; word-break: break-word; }
-      .html-body img, .html-body table { max-width: 100%; }
-      .html-body pre { white-space: pre-wrap; word-break: break-word; }
+      #out:has(> .html-body) { min-height: 100%; display: flex; flex-direction: column; }
+      .html-body { display: block; flex: 1 0 12rem; width: 100%; border: 0; background: #fff; color-scheme: only light; }
       .err { color: #f85149; padding: 20px 0; }
     </style>
   </head>
@@ -255,8 +254,7 @@ function buildViewerHtml(): string {
         return '<!doctype html><html><head>'
           + '<meta charset="utf-8">'
           + '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: blob:; media-src data: blob:; style-src \'unsafe-inline\'; font-src data:; frame-src \'none\'; connect-src \'none\'">'
-          + '<base target="_blank">'
-          + '<style>html,body{margin:0;padding:0;background:#fff;color:#111;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;}body{padding:18px;}img,table{max-width:100%;}pre{white-space:pre-wrap;word-break:break-word;}</style>'
+          + '<style>:root{color-scheme:only light;}html,body{margin:0;padding:0;background:#fff;color:#111;font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif;}body{padding:18px;overflow-wrap:anywhere;}img,table{max-width:100%;}pre{white-space:pre-wrap;}</style>'
           + '</head><body>' + safeBody + '</body></html>';
       }
 
@@ -272,7 +270,12 @@ function buildViewerHtml(): string {
       }
 
       function renderHtml(body) {
-        return '<div class="html-body">' + sanitizeHtmlBody(body || '') + '</div>';
+        const frame = document.createElement('iframe');
+        frame.className = 'html-body';
+        frame.title = 'Email message body';
+        frame.setAttribute('sandbox', '');
+        frame.srcdoc = buildSandboxedHtmlDocument(body);
+        return frame;
       }
 
       function renderError(message) {
@@ -297,7 +300,8 @@ function buildViewerHtml(): string {
           const meta = renderMeta(headers);
           if (display && display.contentType === 'text/html') {
             const htmlWithImages = replaceCidReferences(display.body || '', cidMap);
-            out.innerHTML = meta + '\n<hr>' + renderHtml(htmlWithImages);
+            out.innerHTML = meta + '\n<hr>';
+            out.append(renderHtml(htmlWithImages));
             return;
           }
           const text = display && typeof display.body === 'string' ? display.body : raw;
