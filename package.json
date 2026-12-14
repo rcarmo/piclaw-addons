@@ -219,21 +219,21 @@
     "@earendil-works/pi-tui": "1.5.2"
   },
   "devDependencies": {
-    "@babel/parser": "8.1.2",
-    "@earendil-works/pi-agent-core": "1.5.2",
-    "@earendil-works/pi-ai": "1.5.2",
-    "@earendil-works/pi-coding-agent": "1.5.2",
-    "@earendil-works/pi-telemetry": "1.5.2",
-    "@earendil-works/pi-tui": "1.5.2",
+    "@babel/parser": "8.1.6",
+    "@earendil-works/pi-agent-core": "1.9.1",
+    "@earendil-works/pi-ai": "1.9.1",
+    "@earendil-works/pi-coding-agent": "1.9.1",
+    "@earendil-works/pi-telemetry": "1.9.1",
+    "@earendil-works/pi-tui": "1.9.1",
     "@number0/iroh": "1.2.0",
     "bonjour-service": "1.4.4",
     "bun-types": "1.4.5",
-    "cron-parser": "5.10.6",
+    "cron-parser": "5.10.7",
     "htm": "3.1.1",
-    "marked": "^18.2.1",
-    "playwright": "1.65.1",
-    "preact": "11.2.0",
-    "typebox": "1.4.7",
+    "marked": "^18.4.1",
+    "playwright": "1.66.0",
+    "preact": "11.3.0",
+    "typebox": "1.4.9",
     "typescript": "7.0.2"
   }
 }
