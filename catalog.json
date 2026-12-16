@@ -401,7 +401,7 @@
     {
       "slug": "late-night-regrets",
       "name": "@rcarmo/piclaw-addon-late-night-regrets",
-      "version": "0.3.4",
+      "version": "0.3.5",
       "type": "extension",
       "description": "Budgeted nightly contextual feedback review with optional decision-model triage",
       "path": "addons/late-night-regrets",
@@ -418,9 +418,9 @@
       "compatibleVersions": ">=3.3.4",
       "install": {
         "kind": "tarball",
-        "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-late-night-regrets-0.3.4.tgz"
+        "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-late-night-regrets-0.3.5.tgz"
       },
-      "updatedAt": "2026-11-16"
+      "updatedAt": "2026-12-16"
     },
     {
       "slug": "linkr",
