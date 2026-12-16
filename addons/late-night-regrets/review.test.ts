@@ -360,6 +360,16 @@ describe("optional decision model", () => {
   });
 });
 
+test("reflection retrieves bounded context through the supported messages tool", () => {
+  const prompt = reflectionPrompt();
+  expect(prompt).not.toContain("introspect_sql");
+  expect(prompt).toContain('messages with action: "get"');
+  expect(prompt).toContain("row_ids: [the referenced rowid]");
+  expect(prompt).toContain("context_before: 3 and context_after: 3");
+  expect(prompt).toContain("same-chat context");
+  expect(prompt).toContain("report the gap without querying the database directly");
+});
+
 // #1872: producer admission must not bypass malformed metadata or cancellation.
 test("decision refuses invalid nominal model limits before its capped output hint", async () => {
   let calls = 0;
