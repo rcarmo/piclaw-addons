@@ -1,0 +1,23 @@
+{
+  "addon": "eml-viewer",
+  "tests": [
+    {
+      "addon": "eml-viewer",
+      "suite": "eml-viewer/preview.spec.ts › eml-viewer: Email preview contrast",
+      "title": "HTML email keeps its colours on a light canvas",
+      "status": "passed",
+      "duration": 904,
+      "error": "",
+      "attachments": []
+    },
+    {
+      "addon": "eml-viewer",
+      "suite": "eml-viewer/preview.spec.ts › eml-viewer: Email preview contrast",
+      "title": "Plain text stays readable in the dark viewer",
+      "status": "passed",
+      "duration": 913,
+      "error": "",
+      "attachments": []
+    }
+  ]
+}
