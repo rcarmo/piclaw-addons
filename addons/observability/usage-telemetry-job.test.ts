@@ -1,11 +1,47 @@
 import { expect, spyOn, test } from "bun:test";
 import { Database } from "bun:sqlite";
-import { mkdtempSync, rmSync, existsSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { createServer } from "node:net";
+import { pathToFileURL } from "node:url";
+import { packAddon } from "../../scripts/lib/pack-addon.js";
+import { buildObservabilityWorkerSource } from "./build-worker.js";
 import { exportTelemetryOffThread } from "./usage-telemetry-job.js";
 import { loadCheckpoint } from "./usage-telemetry.js";
+
+test("the packaged Worker bundle is reproducible from its TypeScript source", async () => {
+  expect(readFileSync(new URL("./usage-telemetry-worker.bundle.mjs", import.meta.url), "utf8"))
+    .toBe(await buildObservabilityWorkerSource());
+});
+
+test("the public tarball regenerates a self-contained AOT job and Worker", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "telemetry-aot-worker-"));
+  try {
+    const archive = join(dir, "observability.tgz");
+    packAddon(import.meta.dir, archive);
+    for (const phase of ["cold", "regenerated"]) {
+      const unpacked = join(dir, "unpacked"), root = join(unpacked, "package");
+      mkdirSync(unpacked);
+      const tar = Bun.spawnSync(["tar", "-xzf", archive, "-C", unpacked]);
+      expect(tar.exitCode, tar.stderr.toString()).toBe(0);
+      const outdir = join(dir, phase, "modules");
+      const built = await Bun.build({
+        entrypoints: [join(root, "usage-telemetry-job.ts")], root, outdir,
+        target: "bun", format: "esm", splitting: true, sourcemap: "none",
+        naming: { entry: "[dir]/[name].mjs", chunk: "chunks/[hash].mjs" },
+      });
+      expect(built.success).toBe(true);
+      // The AOT cache must run using only its emitted modules, with no loose Worker files.
+      rmSync(unpacked, { recursive: true });
+      const module = await import(pathToFileURL(join(outdir, "usage-telemetry-job.mjs")).href) as typeof import("./usage-telemetry-job.js");
+      expect(await module.exportTelemetryOffThread({
+        graphite_host: "", graphite_port: 2003, graphite_prefix: "piclaw", instance_name: "fixture",
+      }, join(dir, "unused.db"))).toEqual([]);
+      rmSync(join(dir, phase), { recursive: true });
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}, 15000);
 
 function fixture(rows: number) {
   const dir = mkdtempSync(join(tmpdir(), "telemetry-worker-")), path = join(dir, "messages.db");
