@@ -538,7 +538,7 @@
     {
       "slug": "observability",
       "name": "@rcarmo/piclaw-addon-observability",
-      "version": "0.1.26",
+      "version": "0.1.27",
       "type": "extension",
       "description": "OpenTelemetry observability — trace errors and agent turns across piclaw instances to Azure Application Insights (with Live Metrics) and local Graphite",
       "path": "addons/observability",
@@ -560,9 +560,9 @@
       "compatibleVersions": ">=2.0.0",
       "install": {
         "kind": "tarball",
-        "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-observability-0.1.26.tgz"
+        "spec": "https://rcarmo.github.io/piclaw-addons/packages/piclaw-addon-observability-0.1.27.tgz"
       },
-      "updatedAt": "2026-11-15"
+      "updatedAt": "2026-11-20"
     },
     {
       "slug": "office-tools",

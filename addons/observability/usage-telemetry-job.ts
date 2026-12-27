@@ -1,3 +1,4 @@
+import workerSource from "./usage-telemetry-worker.bundle.mjs" with { type: "text" };
 import { messagesDbPath, type UsageTelemetryConfig } from "./usage-telemetry.js";
 
 export interface TelemetryExportFailure { kind: "usage" | "compaction"; message: string; }
@@ -5,8 +6,11 @@ export interface TelemetryExportFailure { kind: "usage" | "compaction"; message:
 /** One job owned by the existing non-overlapping telemetry tick. Only detached
  * configuration and a database path cross the worker boundary. */
 export async function exportTelemetryOffThread(config: UsageTelemetryConfig, dbPath = messagesDbPath()): Promise<TelemetryExportFailure[]> {
-  const worker = new Worker(new URL("./usage-telemetry-worker.ts", import.meta.url).href, { smol: true });
+  // A static text import puts the full Worker in the AOT output graph and receipt.
+  const workerUrl = URL.createObjectURL(new Blob([workerSource], { type: "text/javascript" }));
+  let ownedWorker: Worker | undefined;
   try {
+    const worker = ownedWorker = new Worker(workerUrl, { smol: true });
     return await new Promise<TelemetryExportFailure[]>((resolve, reject) => {
       let result: TelemetryExportFailure[] | undefined, failure: Error | undefined;
       worker.addEventListener("message", event => {
@@ -27,5 +31,5 @@ export async function exportTelemetryOffThread(config: UsageTelemetryConfig, dbP
       });
       worker.postMessage({ config, dbPath });
     });
-  } finally { worker.terminate(); }
+  } finally { ownedWorker?.terminate(); URL.revokeObjectURL(workerUrl); }
 }

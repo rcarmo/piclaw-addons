@@ -72,6 +72,8 @@ Settings acknowledgements distinguish saved configuration from backend activatio
 
 Compaction counts are coalesced within an export batch so Carbon's path/timestamp resolution cannot overwrite attempts, provider requests or timeout counts. Other measurements remain last-observation gauges for matching dimensions in that batch.
 
+The telemetry Worker is bundled with its collector modules. The add-on imports that bundle as text, so compiled Piclaw includes it in the module cache without needing a separate Worker file. After changing either collector or the Worker entrypoint, rebuild it with the repository's pinned Bun: `bun addons/observability/build-worker.ts`.
+
 ## Architecture
 
 <svg viewBox="0 0 680 260" xmlns="http://www.w3.org/2000/svg" style="max-width:680px;width:100%;height:auto;font-family:system-ui,sans-serif;font-size:13px">
