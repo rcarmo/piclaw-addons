@@ -1,5 +1,8 @@
 # piclaw-addons
 
+> [!NOTE]
+> **Maintenance mode:** Existing PiClaw add-ons remain published and maintained for compatibility, while new plugin and UI component development has moved to [`pi-roam-plugins`](https://github.com/rcarmo/pi-roam-plugins).
+
 Community extensions and add-ons for [piclaw](https://github.com/rcarmo/piclaw). Browse the full catalog at **[rcarmo.github.io/piclaw-addons](https://rcarmo.github.io/piclaw-addons/)**.
 
 Repository development and package generation require Bun 1.4.0 or newer. The version 2 lockfiles are not readable by Bun 1.3; rolling the repository tooling back below Bun 1.4 requires reverting the lockfile migration too.
